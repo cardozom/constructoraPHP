@@ -14,6 +14,12 @@ $id = $_GET["id"] ?? 0;
     case 1:
         echo "i igual 1";
         break;
+    case 31:
+        include 'obras.php';
+        break;
+    case 32:
+        include 'obrasempleados.php';
+        break;
     case 36:
         include 'empresa.php';
         break;
@@ -31,7 +37,7 @@ $id = $_GET["id"] ?? 0;
         break;  
     case 41:
         $_SESSION["TipoCosto"] = "CM";
-        include 'tiposcostoobra.php';
+        include 'costosdirectosobra.php';
         break;
     case 42:
         $_SESSION["TipoCosto"] = "CD";
@@ -39,9 +45,12 @@ $id = $_GET["id"] ?? 0;
         break;
     case 43:
         $_SESSION["TipoCosto"] = "CI";
-        include 'tiposcostoobra.php';
+        include 'costosdirectosobra.php';
         break;               
-
+    case 44:
+        $_SESSION["TipoCosto"] = "CI";
+        include 'cuentasbancarias.php';
+        break;
 }
 
 ?>

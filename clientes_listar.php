@@ -34,7 +34,7 @@ $clientes = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <th>Teléfono</th>
             <th>Email</th>
             <th>Habilitado</th>
-            <th>Saldo</th>
+            <th class="text-end">Saldo</th>
             <th>Acciones</th>
         </tr>
     </thead>
@@ -47,7 +47,7 @@ $clientes = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <td><?= htmlspecialchars($c['Telefono1']) ?></td>
             <td><?= htmlspecialchars($c['email']) ?></td>
             <td><?= $c['Habilitado'] ?></td>
-            <td><?= $c['Saldo'] ?></td>
+            <td class="text-end"><?= number_format($c['Saldo'], 0, ',', '.') ?></td>
             <td>
                 <button class="btn btn-sm btn-warning" onclick="abrirModal(<?= $c['ClienteId'] ?>)">✏️</button>
                 <button class="btn btn-sm btn-danger" onclick="eliminarCliente(<?= $c['ClienteId'] ?>)">🗑️</button>

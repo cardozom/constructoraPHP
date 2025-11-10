@@ -35,9 +35,9 @@ $empleados = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <?php foreach($empleados as $e): ?>
         <tr>
             <td><?= htmlspecialchars($e['Empleado']) ?></td>
-            <td><?= htmlspecialchars($e['Categoria']) ?></td>
-            <td><?= $e['ValorHora'] ?></td>
-            <td><?= $e['Jornal'] ?></td>
+            <td><?= htmlspecialchars($e['Categoria'] ?? '-') ?></td>
+            <td class="text-end"><?= $e['ValorHora'] ? number_format($e['ValorHora'], 0, ',', '.') : '-' ?></td>
+            <td class="text-end"><?= number_format($e['Jornal'], 0, ',', '.') ?></td>
             <td><?= $e['Habilitado'] ?></td>
             <td>
                 <button class="btn btn-sm btn-warning" onclick="abrirModal(<?= $e['EmpleadoId'] ?>)">✏️</button>

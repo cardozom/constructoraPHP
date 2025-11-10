@@ -17,10 +17,10 @@ try {
         echo "ok";
     } else {
         $id = $_POST["EmpleadoId"] ?? null;
-        $empleado = $_POST["Empleado"];
-        $categoria = $_POST["Categoria"] ?? null;
-        $valorHora = $_POST["ValorHora"] ?? null;
-        $jornal = $_POST["Jornal"];
+        $empleado = trim($_POST["Empleado"]);
+        $categoria = !empty($_POST["Categoria"]) ? trim($_POST["Categoria"]) : null;
+        $valorHora = !empty($_POST["ValorHora"]) ? intval($_POST["ValorHora"]) : null;
+        $jornal = intval($_POST["Jornal"]);
         $habilitado = $_POST["Habilitado"];
 
         if ($id) {

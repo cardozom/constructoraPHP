@@ -15,10 +15,10 @@ CREATE TABLE Bancos (
 CREATE TABLE BancosCuentas (
     CuentaId INT AUTO_INCREMENT PRIMARY KEY,
     EmpresaId INT NOT NULL,
-    BancoId INT NOT NULL,
+    Banco CHAR(26) NOT NULL, 
     Cuenta VARCHAR(50) NOT NULL,
-    Saldo DECIMAL(18,2) NULL,
-    FOREIGN KEY (BancoId) REFERENCES Bancos(BancoId)
+    CBU(22) NOT NULL, 
+    Saldo DECIMAL(18,2) NULL
 );
 
 CREATE TABLE BancosCuentasMovimientos (

@@ -1,7 +1,5 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+session_start();
 require_once "conexion.php";
 
 if (!isset($_SESSION["EmpresaId"]) || !isset($_SESSION["UsuarioId"])) {
@@ -51,11 +49,11 @@ if (!isset($_SESSION["EmpresaId"]) || !isset($_SESSION["UsuarioId"])) {
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Valor Hora</label>
-                        <input type="number" step="0.01" class="form-control" name="ValorHora" id="ValorHora" autocomplete="off">
+                        <input type="number" step="1" class="form-control text-end" name="ValorHora" id="ValorHora" autocomplete="off" style="text-align: right;">
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Jornal</label>
-                        <input type="number" step="0.01" class="form-control" name="Jornal" id="Jornal" autocomplete="off" required>
+                        <input type="number" step="1" class="form-control text-end" name="Jornal" id="Jornal" autocomplete="off" required style="text-align: right;">
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Habilitado</label>

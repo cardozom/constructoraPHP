@@ -1,9 +1,6 @@
 <?php
 session_start();
-if (!isset($_SESSION["UsuarioId"])) {
-    header("Location: index.php");
-    exit;
-}
+require_once "verificarsession.php";
 require "conexion.php";
 
 // Traer menú y submenús

@@ -11,4 +11,8 @@ $empresaId = $_SESSION["EmpresaId"];
 
 $stmt = $pdo->prepare("SELECT * FROM Clientes WHERE ClienteId=? AND EmpresaId=?");
 $stmt->execute([$id, $empresaId]);
-echo json_encode($stmt->fetch(PDO::FETCH_ASSOC));
+$cliente = $stmt->fetch(PDO::FETCH_ASSOC);
+if ($cliente) {
+    $cliente['Saldo'] = floor($cliente['Saldo']);
+}
+echo json_encode($cliente);

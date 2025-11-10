@@ -1,7 +1,5 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once "verificarsession.php";
 require_once "conexion.php";
 
 if (!isset($_SESSION["EmpresaId"]) || !isset($_SESSION["UsuarioId"])) {
@@ -92,7 +90,7 @@ $condicionesIva = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="form-label">Saldo</label>
-                            <input type="number" step="0.01" class="form-control" name="Saldo" id="Saldo" autocomplete="off" required>
+                            <input type="text" class="form-control" name="Saldo" id="Saldo" maxlength="10" pattern="[0-9]+" autocomplete="off" required>
                         </div>
                     </div>
                 </div>
@@ -128,7 +126,7 @@ $condicionesIva = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 $("#Telefono1").val(cli.Telefono1);
                 $("#email").val(cli.email);
                 $("#Habilitado").val(cli.Habilitado);
-                $("#Saldo").val(cli.Saldo);
+                $("#Saldo").val(Math.floor(cli.Saldo));
                 modal.show();
             });
         } else {
@@ -166,6 +164,15 @@ $condicionesIva = $stmt->fetchAll(PDO::FETCH_ASSOC);
             function(){}
         );
     }
+
+    // Validar campo Saldo: solo números enteros, máximo 10 dígitos
+    $("#Saldo").on("input", function() {
+        let value = $(this).val().replace(/[^0-9]/g, '');
+        if (value.length > 10) {
+            value = value.substring(0, 10);
+        }
+        $(this).val(value);
+    });
 
     $(document).ready(function(){
         cargarTabla();
